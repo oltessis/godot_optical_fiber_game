@@ -1,0 +1,11 @@
+[configuration]
+entry_symbol = "summator_library_init"
+compatibility_minimum = "4.1"
+
+[libraries]
+macos.debug = "bin/libgdsummator.macos.debug.framework"
+macos.release = "bin/libgdsummator.macos.release.framework"
+windows.debug.x86_64 = "bin/libgdsummator.windows.debug.x86_64.dll"
+windows.release.x86_64 = "bin/libgdsummator.windows.release.x86_64.dll"
+linux.debug.x86_64 = "bin/libgdsummator.linux.debug.x86_64.so"
+linux.release.x86_64 = "bin/libgdsummator.linux.release.x86_64.so"

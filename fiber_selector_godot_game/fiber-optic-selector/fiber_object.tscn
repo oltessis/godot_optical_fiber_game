@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://ct5gq50btxeax"]
+
+[ext_resource type="Script" uid="uid://63tpgt7edbke" path="res://fiber_object.gd" id="1_tg20u"]
+[ext_resource type="Shader" uid="uid://cfkccm4v4aixa" path="res://fiber_object.gdshader" id="2_nk6aa"]
+[ext_resource type="Script" uid="uid://ds1r7elvlks2s" path="res://cylinder_mesh.gd" id="2_oylnd"]
+[ext_resource type="Script" uid="uid://popeqj2dbscl" path="res://control.gd" id="4_nk6aa"]
+[ext_resource type="Shader" uid="uid://b4xuw0y5h3nfl" path="res://wood_rings.gdshader" id="5_bbaia"]
+[ext_resource type="Script" uid="uid://devc3hjd2qr53" path="res://volume.gd" id="6_bbaia"]
+[ext_resource type="Texture2D" uid="uid://hwv06pajpnln" path="res://donald_trump.png" id="7_r5paq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hoqef"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.1)
+roughness = 0.0
+refraction_enabled = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_oylnd"]
+radial_segments = 32
+rings = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qdofl"]
+render_priority = 0
+shader = ExtResource("2_nk6aa")
+shader_parameter/albedo = Color(1, 1, 1, 0)
+shader_parameter/roughness = 0.15
+shader_parameter/normal_strength = 1.0
+shader_parameter/edge_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Environment" id="Environment_oylnd"]
+background_mode = 2
+
+[sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_nk6aa"]
+
+[sub_resource type="Compositor" id="Compositor_qdofl"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_oylnd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qdofl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nk6aa"]
+vertex_color_is_srgb = true
+albedo_color = Color(0.12955844, 0.12955847, 0.12955844, 1)
+roughness = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oylnd"]
+albedo_color = Color(0.14044744, 0.14044744, 0.14044744, 1)
+roughness = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bbaia"]
+emission_enabled = true
+emission = Color(0.9079417, 0.9079417, 0.90794164, 1)
+emission_energy_multiplier = 1.02
+
+[sub_resource type="BoxMesh" id="BoxMesh_nk6aa"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r5paq"]
+render_priority = 0
+shader = ExtResource("5_bbaia")
+shader_parameter/scale = 1.0
+
+[node name="FiberObject" type="Node3D" unique_id=964239039]
+script = ExtResource("1_tg20u")
+
+[node name="Cylinder_mesh" type="MeshInstance3D" parent="." unique_id=720298474]
+material_override = SubResource("StandardMaterial3D_hoqef")
+mesh = SubResource("CylinderMesh_oylnd")
+surface_material_override/0 = SubResource("ShaderMaterial_qdofl")
+script = ExtResource("2_oylnd")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=367771867]
+transform = Transform3D(1, 0, 0, 0, 0.9690976, 0.2466777, 0, -0.2466777, 0.9690976, 0, 1.9721978, 5.0954046)
+fov = 25.312496
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1799176726]
+environment = SubResource("Environment_oylnd")
+camera_attributes = SubResource("CameraAttributesPhysical_nk6aa")
+compositor = SubResource("Compositor_qdofl")
+
+[node name="baseplate" type="MeshInstance3D" parent="." unique_id=328887326]
+transform = Transform3D(7.807514, 0, 0, 0, 1, 0, 0, 0, 8.215931, 0.03288555, -5.449966, 0)
+mesh = SubResource("PlaneMesh_oylnd")
+surface_material_override/0 = SubResource("StandardMaterial3D_qdofl")
+
+[node name="baseplate3" type="MeshInstance3D" parent="." unique_id=330746248]
+transform = Transform3D(0.062000275, -0.9999685, 0, 7.807268, 0.007941127, 0, 0, 0, 8.21593, 7.0328856, -1.7749729, 0)
+mesh = SubResource("PlaneMesh_oylnd")
+surface_material_override/0 = SubResource("StandardMaterial3D_nk6aa")
+
+[node name="baseplate2" type="MeshInstance3D" parent="." unique_id=577318295]
+transform = Transform3D(-3.4127729e-07, 1, 0, -7.807514, -4.371139e-08, 0, 0, 0, 8.215931, -6.9671144, -1.7749729, 0)
+mesh = SubResource("PlaneMesh_oylnd")
+surface_material_override/0 = SubResource("StandardMaterial3D_oylnd")
+
+[node name="backlight2" type="MeshInstance3D" parent="." unique_id=1048046640]
+transform = Transform3D(7.807514, 0, 0, 0, -4.371139e-08, -8.066904, 0, 1, -3.526156e-07, 0.03288555, -1.7749739, -7)
+mesh = SubResource("PlaneMesh_oylnd")
+surface_material_override/0 = SubResource("StandardMaterial3D_bbaia")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1789439625]
+transform = Transform3D(0.9659259, -0.027472006, 0.25735673, 0.027553437, 0.9996149, 0.0032905703, -0.25734803, 0.0039126184, 0.96631086, 4, 2, 19)
+light_energy = 12.107
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=1711714128]
+transform = Transform3D(0.9659259, 0.027553437, -0.25734803, -0.027472006, 0.9996149, 0.0039126184, 0.25735673, 0.0032905703, 0.96631086, -7, 2, 19)
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="." unique_id=1513540586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1495057288]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=213218124]
+layout_mode = 3
+anchor_left = -0.37
+anchor_top = -0.252
+anchor_right = 0.035
+anchor_bottom = 0.062000003
+offset_left = 0.23999023
+offset_top = -41.703995
+offset_right = -0.3199997
+offset_bottom = -0.1760025
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("4_nk6aa")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control" unique_id=1968291130]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 466.0
+offset_top = 241.0
+offset_right = 125.0
+offset_bottom = 126.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.47
+color = Color(0.925167, 0.1275438, 0.7347483, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control" unique_id=1181989390]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -10.075001
+anchor_top = -3.5750003
+anchor_right = -6.9500003
+offset_left = 5119.95
+offset_top = 1262.875
+offset_right = 3883.9502
+offset_bottom = 789.0
+
+[node name="RadiusSlider" type="HSlider" parent="CanvasLayer/Control/VBoxContainer" unique_id=144725139]
+layout_mode = 2
+max_value = 10.0
+tick_count = 10
+
+[node name="HSlider2" type="HSlider" parent="CanvasLayer/Control/VBoxContainer" unique_id=1672698056]
+layout_mode = 2
+
+[node name="VolumeMesh" type="MeshInstance3D" parent="." unique_id=208187670]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+mesh = SubResource("BoxMesh_nk6aa")
+surface_material_override/0 = SubResource("ShaderMaterial_r5paq")
+script = ExtResource("6_bbaia")
+source_image = ExtResource("7_r5paq")

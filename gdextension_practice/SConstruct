@@ -1,0 +1,34 @@
+#!/usr/bin/env python
+import os
+import sys
+
+env = SConscript("godot-cpp/SConstruct")
+
+# Set the name of the library
+lib_name = "gdsummator"
+
+# Add the sources
+sources = [
+    "register_types.cpp",
+    "traffic_light.cpp",
+    "my_player.cpp",
+    "summator.cpp",
+]
+
+# Add the library build to the environment
+if env["platform"] == "macos":
+    library = env.SharedLibrary(
+        "bin/lib%s.%s.%s.framework/%s.%s.%s" % (lib_name, env["platform"], env["target"], lib_name, env["platform"], env["target"]),
+        source=sources,
+    )
+else:
+    # Rename template_debug to debug and template_release to release for the filename
+    target_name = env["target"].replace("template_", "")
+    suffix = ".%s.%s.%s" % (env["platform"], target_name, env["arch"])
+    
+    library = env.SharedLibrary(
+        "bin/lib%s%s%s" % (lib_name, suffix, env["SHLIBSUFFIX"]),
+        source=sources,
+    )
+
+Default(library)

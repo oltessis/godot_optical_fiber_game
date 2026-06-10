@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ylnxhhvoj5ky"]
+
+[ext_resource type="Script" uid="uid://dececnsrlmp8" path="res://node_2d.gd" id="1_wtcfe"]
+
+[node name="Node2D" type="Node2D" unique_id=465944693]
+script = ExtResource("1_wtcfe")
+
+[node name="TrafficLight" type="TrafficLight" parent="." unique_id=1065822]
+offset_right = 66.0
+offset_bottom = 176.0
+
+[node name="MyPlayer" type="MyPlayer" parent="." unique_id=2104453495]
+position = Vector2(0, 3)
